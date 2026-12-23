@@ -24,8 +24,10 @@ git clone git@github.com:Lucasvngpl/lvstack.git ~/lvstack
 ~/lvstack/install.sh
 ```
 
-`install.sh` links `CLAUDE.md`, each skill, the agent, and the hook scripts into `~/.claude`, so editing either side edits the repo.
-It is safe to re-run; anything it replaces moves to `~/.claude/lvstack-backup-<date>/`.
+`install.sh` makes `~/.claude/skills`, `~/.claude/agents` and `~/.claude/scripts` links to this repo's folders, and `~/.claude/CLAUDE.md` a link to this repo's file.
+Adding, editing or deleting a skill through `~/.claude` therefore changes lvstack, and `git status` shows it.
+Skills already installed on the machine move into `skills/`; name clashes and an old `CLAUDE.md` go to `~/.claude/lvstack-backup-<date>/`. It is safe to re-run.
+Tool-managed skills (`cardboard`, `graphify`) and Pilot's `script` link sit in `skills/` but are gitignored.
 `CLAUDE.md` imports `@~/lvstack/AGENTS.md`, so clone to `~/lvstack`.
 The hook scripts still need their entries in `~/.claude/settings.json` (`PreCompact` runs `scripts/pre-compact.py`; `PreToolUse` runs `scripts/graphify-once.sh`).
 
@@ -56,7 +58,7 @@ Vendored, each with its license in its folder:
 | `prototype` | Unverified | | Verify before publishing |
 | `write-a-skill` | Unverified, likely an older mattpocock/skills | | Verify before publishing |
 
-Not in lvstack: `cardboard` and `graphify` (kept current by their own tools) and Pilot's `script` (lives in the Pilot repo).
+Gitignored: `cardboard` and `graphify` (kept current by their own tools) and Pilot's `script` (a link into the Pilot repo).
 
 ## Adding a skill
 

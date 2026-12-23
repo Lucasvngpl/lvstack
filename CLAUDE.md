@@ -7,9 +7,9 @@ How work moves, step by step, and which skill owns each step: @~/lvstack/AGENTS.
 
 ## Keep lvstack current
 
-This file, AGENTS.md, and every global skill, agent and hook script live in `~/lvstack` (private `Lucasvngpl/lvstack`); `~/.claude` only links to them.
-Whenever how he works changes (a rule here, a workflow step, a new or edited global skill), update lvstack in the same session: a new skill goes in `~/lvstack/skills/` and gets linked with `~/lvstack/install.sh`, anything that lands in `~/.claude/skills` as a real folder (e.g. from `npx skills add`) moves into lvstack, and the README's skills table and AGENTS.md chain follow.
-Then commit and push lvstack.
+This file, AGENTS.md, and every global skill, agent and hook script live in `~/lvstack` (private `Lucasvngpl/lvstack`); `~/.claude/skills`, `agents` and `scripts` are links to its folders, so adding, editing or deleting there changes lvstack.
+Whenever how he works changes (a rule here, a workflow step, a skill added, edited or deleted), update the README's skills table and the AGENTS.md chain to match in the same session, then commit and push lvstack.
+A third-party skill that should stay tool-managed goes in lvstack's `.gitignore` instead.
 
 ## Compensate for his blind spot
 
