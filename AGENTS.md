@@ -14,7 +14,7 @@ The rules for each step live in `CLAUDE.md` and in the project's own `CLAUDE.md`
 ## The chain
 
 1. **Frame.** Sharpen a vague ask with `/sharpen`. For a feature or priority, ask who it is for and what changes for them before how to build it. Stress-test a plan with `/grill-me`. Mock a visual decision before planning it. If the task is lesson-sized and Lucas hasn't practiced the skill (memory `learning-ledger.md`), offer `/lesson`.
-2. **Isolate.** Work in a fresh worktree off `origin/main`, never in a shared checkout. First check open PRs (`gh pr list`, `gh pr diff <n> --name-only`) and shared checkouts for overlapping work.
+2. **Isolate.** Work in a fresh worktree off `origin/main`, never in a shared checkout. First check open PRs (`gh pr list`, `gh pr diff <n> --name-only`) and shared checkouts for overlapping work. Independent edits to the same file can proceed in your own worktree; ask only when changes conflict in behavior, depend on unfinished work, or ownership is unclear.
 3. **Build.** Take the first option on the ladder in `CLAUDE.md` that fully works. Drive logic with `/tdd`. When moving shared logic, migrate one caller first.
 4. **Prove.** Name the check before writing code. Record the failure before the fix and the pass after it. Run the project's gate, and verify UI where the project says to.
 5. **Review.** Run `/code-review` for bugs and `/simplify` for cleanups on your own diff before anyone else reads it.
@@ -37,9 +37,9 @@ A task that ships is done only when every applicable line holds:
 - The main session owns shared resources: only it drives the simulator, runs the dev server, or asks Lucas for a production write. Subagents never write to production.
 - Give each agent a brief that stands alone: the goal, the decisions already made, the files it owns, and the files another agent owns that it must not touch.
 - Check that each agent got its inputs before trusting an empty result, and verify its output (the gate, the diff) before passing it on. A summary is a claim, not proof.
-- One worktree and one branch per task and per agent. Never touch another agent's worktree, branch, or uncommitted work.
+- Agents never commit to `main`. One worktree and one branch per task and per agent. Never touch another agent's worktree, branch, or uncommitted work.
 - Push with `--force-with-lease` only, and only to your own branch. Never force-push `main`.
 - Regenerate a lockfile on conflict. Never hand-merge one.
 - Worktrees don't isolate shared resources such as a dev-server port, a simulator, or a production database. Confirm the resource answers your process before trusting it.
 - If a conflict can't be resolved confidently, stop and report it.
-- After a merge, delete the branch and the worktree in the same session.
+- Keep the worktree until its PR merges or closes, then delete the branch and the worktree in the same session.
