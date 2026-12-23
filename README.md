@@ -51,6 +51,7 @@ Vendored, each with its license in its folder:
 | `before-and-after` | [vercel-labs/before-and-after](https://github.com/vercel-labs/before-and-after) | PolyForm Shield 1.0.0 | Install-path and native-capture note |
 | `clarity` | Addy Osmani | MIT | |
 | `correct`, `interrogate`, `reframe`, `sharpen` | [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by Lauren Tan | MIT | |
+| `blast-radius`, `create-verification-skill` | [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) by Lauren Tan | MIT | Model-invocable; `humanizer` for `unslop`, `.claude/skills` for `.cursor/skills`, missing pstack skills (`arena`, `maintain-verification-skill`) dropped |
 | `emil-design-eng`, `find-animation-opportunities` | Emil Kowalski | MIT | |
 | `grill-me`, `tdd`, `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | Older copies; upstream has moved on |
 | `humanizer` | Siqi Chen ([blader/humanizer](https://github.com/blader/humanizer)) | MIT | v3.1: unslop rules from pstack (§3 metaphor nouns, §26-§28) |
