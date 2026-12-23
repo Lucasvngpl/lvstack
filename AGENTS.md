@@ -9,6 +9,7 @@ The rules for each step live in `CLAUDE.md` and in the project's own `CLAUDE.md`
 - A plan, review, or local experiment: deliver that. It does not imply shipping.
 - A docs-only edit: a branch, a content check, a commit or PR. No runtime evidence.
 - A code change: the whole chain below.
+- Several independent tasks (issues, fixes): `/crew`, one crewmate per task in its own worktree. A broad audit or sweep: a workflow that fans out read-only finders, verifies what they find, and only then changes code. Delegate only work that runs independently; a lookup that takes a few tool calls stays inline.
 
 ## The chain
 
@@ -33,8 +34,12 @@ A task that ships is done only when every applicable line holds:
 
 ## Many agents at once
 
+- The main session owns shared resources: only it drives the simulator, runs the dev server, or asks Lucas for a production write. Subagents never write to production.
+- Give each agent a brief that stands alone: the goal, the decisions already made, the files it owns, and the files another agent owns that it must not touch.
+- Check that each agent got its inputs before trusting an empty result, and verify its output (the gate, the diff) before passing it on. A summary is a claim, not proof.
 - One worktree and one branch per task and per agent. Never touch another agent's worktree, branch, or uncommitted work.
 - Push with `--force-with-lease` only, and only to your own branch. Never force-push `main`.
 - Regenerate a lockfile on conflict. Never hand-merge one.
 - Worktrees don't isolate shared resources such as a dev-server port, a simulator, or a production database. Confirm the resource answers your process before trusting it.
 - If a conflict can't be resolved confidently, stop and report it.
+- After a merge, delete the branch and the worktree in the same session.
