@@ -24,3 +24,7 @@ Short and concrete, never verbose.
 
 Memory file `learning-ledger.md` tracks which skills he has practiced hands-on vs only watched.
 Consult it when picking lesson candidates; update it after each lesson.
+
+## Next step
+
+When his last chunk passes review, run the project's gate and verify the change where the project says to (AGENTS.md step 4), then ship it with `git-workflow`.

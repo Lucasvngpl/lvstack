@@ -158,3 +158,7 @@ Do not publish captures containing Vercel OIDC tokens, bypass secrets, authentic
 - inserts or replaces `<!-- before-and-after:start/end -->` without changing other PR prose.
 
 Its arguments version with this skill and are not a public library API.
+
+## Next step
+
+After the evidence renders on the PR, hand Lucas the test checklist (lvstack AGENTS.md step 7: what you verified kept apart from what only he can see) and wait for his go.

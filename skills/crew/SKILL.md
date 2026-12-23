@@ -67,3 +67,7 @@ Then state what needs the captain: decisions for `BLOCKED` items, and which `REA
 3. **Never merge without the captain's explicit word.** Surface `READY` PRs; wait for "merge it". Anything destructive, irreversible, or security-sensitive escalates even if the captain previously said go.
 4. **origin/main is the source of truth.** Crewmates branch from `origin/main` (fetch + reset --hard); PRs merge via `gh pr merge`, never a local merge. After ANY merge, fast-forward local main (`git pull --ff-only origin main`, `npm install` if deps changed) BEFORE verifying on a simulator - a stale local main once showed pre-merge code.
 5. **Clean up in the same session.** After merging, delete the remote branch, the local branch, and the crewmate's worktree.
+
+## Next step
+
+For each READY PR: verify any UI change on the simulator yourself, attach the captures with `before-and-after`, then hand Lucas one test checklist per PR (AGENTS.md step 7). Merge only on his word.

@@ -225,3 +225,8 @@ pnpm build && pnpm start
 
 No visual change to the site.
 ````
+
+# Next step
+
+Once the PR is open: if anything is visual, attach before/after screenshots, plus a recording for anything that moves, with `before-and-after`.
+Then hand Lucas the test checklist (AGENTS.md step 7) and tell him he can type `/steward` to have the PR watched.
