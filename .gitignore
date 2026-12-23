@@ -5,8 +5,6 @@ __pycache__/
 node_modules/
 
 # Kept current by their own tools or other repos; they live here only because ~/.claude/skills links to this folder.
-skills/cardboard/
 skills/graphify/
 skills/synced/
-skills/.trash/
 skills/script
