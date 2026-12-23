@@ -9,6 +9,14 @@ Project-specific rules stay in each project's repo (Pilot's skills live in the P
 Each step names the skill that owns it, and a Done list holds the pass conditions.
 `CLAUDE.md` imports it, so every session in every project loads it.
 
+## Three kinds of skill
+
+From Anthropic's "Building verification loops in Claude Code with skills":
+
+- **Standalone:** you call it on purpose, like `/action`, `/lesson`, `/sharpen`, `/grill-me`, or `before-and-after`.
+- **Embedded:** it fires on its own when its moment comes. `humanizer` and `git-workflow` trigger from their descriptions whenever text for people or a commit is being written. Hooks are the strict version: `scripts/pre-compact.py` here, and Pilot's prod-write guard.
+- **Chained:** one step hands off to the next. That chain is `AGENTS.md`.
+
 ## Install
 
 ```bash

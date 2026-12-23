@@ -17,7 +17,7 @@ The rules for each step live in `CLAUDE.md` and in the project's own `CLAUDE.md`
 3. **Build.** Take the first option on the ladder in `CLAUDE.md` that fully works. Drive logic with `/tdd`. When moving shared logic, migrate one caller first.
 4. **Prove.** Name the check before writing code. Record the failure before the fix and the pass after it. Run the project's gate, and verify UI where the project says to.
 5. **Review.** Run `/code-review` for bugs and `/simplify` for cleanups on your own diff before anyone else reads it.
-6. **Ship.** Write the commit and PR with `git-workflow`, run `humanizer` over every word a person will read, and attach screenshots with `before-and-after`. Allow one bot review per PR, since Greptile bills per review. `/steward` watches the PR.
+6. **Ship.** Write the commit and PR with `git-workflow`, run `humanizer` over every word a person will read, and attach before/after screenshots, plus a screen recording for anything that moves, with `before-and-after`. Allow one bot review per PR, since Greptile bills per review. `/steward` watches the PR.
 7. **Hand off.** Give Lucas the test checklist, with what you verified kept apart from what only he can see, and wait for his go. Never merge without it.
 
 ## Done
@@ -27,7 +27,7 @@ A task that ships is done only when every applicable line holds:
 - [ ] The change stays inside the task, on its own branch.
 - [ ] The failure was recorded before the fix, and the pass after it.
 - [ ] The project's gate passes, and passes again after the rebase onto `origin/main`.
-- [ ] The PR follows `git-workflow`, with screenshots for anything visual.
+- [ ] The PR follows `git-workflow`, with before/after screenshots for anything visual and a recording for anything that moves.
 - [ ] `humanizer` ran over the PR text and commit messages.
 - [ ] Lucas has the checklist, and nothing merged without his go.
 
