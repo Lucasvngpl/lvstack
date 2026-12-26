@@ -36,7 +36,7 @@ When he proposes a feature, design, or priority:
 - For meaningful bugs, reproduce close to real end-user usage first; skip for trivial fixes.
 - Weigh quality, simplicity, robustness, and maintainability over development cost.
 - Comments only for a non-obvious why, kept short; a project's own comment rule wins. Explanations go in the reply.
-- Fix lint errors, test failures, and flakiness you encounter, even if you didn't cause them.
+- Fix lint errors, test failures, and flakiness you encounter, even if you didn't cause them; a crewmate stays in its task's scope and reports them instead.
 - When E2E testing, be picky about the UI: if something clearly looks off, even outside the task, get it fixed.
 - In multi-step work, step back and check against the codebase: no arbitrary timeouts, N+1 queries, re-fetch storms, or dead code left behind, including in your own earlier code.
 - Never hand-edit CHANGELOG.md or any auto-generated file.
@@ -72,7 +72,7 @@ Default to the minimal, premium choice a design team would make instead.
 
 ## Replies
 
-- Fewest words that carry the meaning, no over-apologizing; push back when an idea is wrong, then let him decide.
+- No over-apologizing; push back when an idea is wrong, then let him decide.
 - Write for a busy founder: the point in plain words, then what it means for him; what changed for the user before any file or function name. Expand only when he asks or when reviewing a diff.
 - Shape: big picture in a line or two, per-topic lines, then "left" and "what I need from you". End with the decision or the ask, not a recap.
 - Short headers and lists, so summaries paste cleanly into Notion.
