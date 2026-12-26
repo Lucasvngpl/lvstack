@@ -223,6 +223,9 @@ Lucas: "we also want to be personalized and unique and our own niche and interse
 - Whisper smears word timings over silence, and across joins when chunks are glued together, so `analyze` transcribes each speech chunk separately.
 - `npx hyperframes transcribe X` writes `transcript.json` into the current directory, so run it from `$W/review/` or it overwrites `analyze`'s source-time transcript.
 - Transitions: `addTransition(fromId, toId, filterId, durationSeconds)`; `dryRun: true` errors, so leave it out. The timeline length doesn't change. Overlays render on top of the transition, so end them where it starts.
+- AI voiceover (TWD data reel, 2026-12-26): `addText` then `applyTextToSpeech(id, voice)` attaches the voice to that text clip (no separate element, no file on disk; identical text reuses its cached audio). `setTextVisibility(id, false)` hides the words and keeps the voice (`audioAudible: true`). Voices are Apple TTS: `alex` reads like a plain narrator (~150 Hz, a 12-word line in 4.7 s); `monster` is alex pitched down (~97 Hz), a novelty sound; `bold`, `proud`, `chill` are slower and higher. Measure timing by exporting each line in its own slot and reading onsets off the audio, then cut image states to the spoken word.
+- Adding main-track clips pushed existing text clips down the timeline by the added length, and `trim` on a text clip stretched it instead of shortening it. Build the main track first, then `addText(atSeconds, duration)` each text at its final time and length; never trim or move a text after.
+- Image clips appended with `addMedia` land at the end in order, 3 s each; `trim` snaps durations to the project frame rate, so place anything synced to them from the starts `trim` returns, not the plan.
 - Zooming on a subject at the frame edge: the scaled clip must still cover the canvas, so anchor that edge (right edge: `x = 0.5 - (scale - 1) / 2`) rather than centring.
 
 ## Skit promos (jarvis-workshop, Nov 2026)
