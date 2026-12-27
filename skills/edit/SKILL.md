@@ -64,6 +64,7 @@ Taste rules and Edits facts: [REFERENCE.md](REFERENCE.md) - read it before step 
 5. **Grill, one topic at a time** (AskUserQuestion, recommendation first, concrete timestamps + spoken words). Record each answer in `plan.json`, apply it with the calls in REFERENCE.md "Edits facts", then `captureFrame` the new moments and look before asking him to watch. Topics:
    - **Format:** talking to camera, or voice over B-roll (ask for the B-roll folder) - see "B-roll mode".
      For an @lvhacks talking-head reel, use the @lvhacks style by default (Lucas, 2026-12-14; REFERENCE.md): a pixel-serif + yellow script hook title, Instrument Serif section headers with a line icon, styled Edits captions under his chin, blur-in pick cards and pills, and a "Comment <word>" end card, all from `scripts/lvhacks.py`.
+     If the take has headroom (head top at y 40% or lower), offer the panel behind his head (REFERENCE.md).
      Every talking reel, @lvhacks style included (Lucas, PIL-335, 2026-12-15; REFERENCE.md "Safe zones, Modern Bold captions and the CTA card"): captions in Edits' Modern Bold just under the chin, every overlay inside the safe zones, and the reel ends on a CTA card with Shutter one frame after it appears.
    - **Images:** propose a list `time - word - image - source`. Only real, specific proof (his screenshots, real posts, logos, data rendered from real sources). Never pull posts or screenshots through his logged-in accounts (browser automation can get them banned); ask him to drop what you can't get into `$W/assets/`.
    - **Zooms:** the pattern in REFERENCE.md; confirm the emphasis moments.
@@ -76,6 +77,7 @@ Taste rules and Edits facts: [REFERENCE.md](REFERENCE.md) - read it before step 
    - glitches: no black frames (`signalstats` YAVG on the top half), no scene cuts under 0.12s apart (one- to three-frame flashes at layout changes), and both frames at every layout edge
    - beat gaps: list every stretch over ~4s with no visual change (a cut, zoom step, overlay or B-roll in/out; captions don't count) and offer a zoom step or jump cut on a pause inside it. Never fill one with an image, and leave his most personal lines alone (his call, 2026-11-30, from a creator's "change something every 2s" tip).
    - first 3 seconds: his face reads by ~3s with no text or card over it, and what's on screen illustrates the spoken hook (from Aiden Johnston's reel-studio rubric, Lucas picked it 2026-12-14).
+     Build or demo reels: the finished thing, working, is on screen by 2.3s, before any how-to (@kaylanrupa, Lucas 2026-12-26).
    - safe zones: eyes near the top-third line, captions under the chin, nothing in the outer frame or the right column below mid-height (REFERENCE.md), and the CTA card's Shutter one frame after the card.
    - visual vs word: flag any image or B-roll showing something other than what he says at that moment, and any dense card (list, chart) whose items appear before he names them.
    Report a short fix list: images off their word, captions/images overlapping, dead air, awkward first/last frames.

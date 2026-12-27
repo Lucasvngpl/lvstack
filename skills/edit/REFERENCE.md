@@ -63,6 +63,22 @@ Where it landed after four rounds: `main/`'s layout and restraint. He tried and 
 - Edits `generateCaptions` after many splits repeats a word on 1-3 frame clip slivers ("Finally," / "answer") and drops the last word, another reason to render captions. But its "I personally I personally" was a real repeat in the take, not a bug: check its repeats against the audio before dismissing them.
 - HyperFrames gotchas: a font outside its auto list needs a bundled `@font-face` file (DIN Condensed is in `/System/Library/Fonts/Supplemental`); each panel folder needs its own gsap/css/font copies; to move a highlight arc along an SVG circle, rotate it with `svgOrigin` (dashoffset on `<circle>` lands in the wrong place).
 
+## Panel behind the head (@kaylanrupa, Lucas 2026-12-26)
+
+Seen in 5 of 7 of the creator's reels; study and frames in `~/Movies/reels/kaylanrupa-study`.
+- Only when the take has headroom: head top at y 40% or lower. IMG_3610 has it at 25%, too high, so tell him while he is still filming.
+- Panel x 11% to 89%, y 11% to 47%, his head overlapping its bottom edge by about 4%. It is wider than the usual image box on purpose; keep its text inside x 14% to 86%.
+- Two overlays: the panel, then the cut-out above it (`python3 scripts/cutout.py <clip> <start> <duration> out.mov`, about 4s per second of video; SDR only). Captions stay under the chin.
+- It opens from a thin line in 0.2s, then its content changes on the spoken word while the shot runs uncut.
+- Not yet tried inside Edits: on the first reel, check with `captureFrame` that the cut-out lines up with the take under it, before building the rest.
+
+## Carousels for @lvhacks (@kaylanrupa, Lucas 2026-12-26)
+
+Rendered images, not an Edits project; start from `~/Movies/reels/lvhacks-do-both/render.py`.
+- Cover: a 2-3 word headline across about 88% of the width, his cut-out head overlapping its baseline, one small handwritten line above it. Photo pixels stay unedited.
+- Instagram slides can be silent 4-8s loops: one small element moves, the text never does. Not checked on TikTok.
+- At least one pair of slides shares a sentence, or a line that crosses the edge.
+
 ## @lvhacks talking-head style (@allenvert reference, 2026-12-14)
 
 Lucas loves this look for his @lvhacks talking-head reels only (Pilot and client content keep their own rules): "very simple but with fun little splashes of personality".
