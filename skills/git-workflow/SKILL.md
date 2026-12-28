@@ -121,7 +121,8 @@ He reads these PRs to learn, so the last section teaches him one piece of the di
   Below the block, give each number one or two plain sentences: what the line does, and what would break or be lost without it.
 - Cover how the code works and the TypeScript in it (a generic, narrowing, a union, `readonly`, inference).
   Name each term the first time and explain it in the same sentence.
-- End with one question he can answer from the snippet, with the answer inside `<details>`.
+- End with one question about the snippet and its answer right below, in plain view.
+  Never hide the answer in `<details>` (Lucas, 2026-12-28).
 - Keep the prose under 150 words.
   If it runs over, pick a smaller snippet.
 - Check the project memory `learning-ledger.md` first.
