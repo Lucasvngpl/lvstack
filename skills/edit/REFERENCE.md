@@ -278,6 +278,7 @@ Lucas: "we also want to be personalized and unique and our own niche and interse
   Reordering main clips leaves audio-lane pieces (detached lines, SFX, VO) where they were: re-`move` each to its shot afterwards.
 - Edits re-reads a replaced file from disk, but `replaceElementMedia` refuses the same path: render each version to a new filename.
 - `replaceElementMedia` resets the in-point to 0 and keeps the element length: on a split piece (one he cut out of a full-length overlay), `slipClip` it by its old `sourceInPoint`; on a longer new file, `trim` right with a negative delta.
+  A shorter new file shrinks the clip and ripples every later clip, their texts AND the music's length (year-2026 v3); extend the clip before it by the same amount and they all ripple back.
 - Caption QA: `capcheck.py export.mp4 text.json` transcribes each caption's own window. Treat a mismatch on a short window as a lead, then confirm on a longer window before changing text.
 - Whisper's in-context word times drifted up to 0.5s on this mixed-mic cut; place caption edges from the 20 ms envelope (`env.py`) and sliding 1.6s windows instead.
 - A line said cleanly in a take where the speaker is off-frame can go under another take's picture when the face is turned away: cut the audio to a wav, `addMedia(audioKind: "soundEffect")`, `move` it so the onsets match, and `setVolume 0` on the picture clip.
