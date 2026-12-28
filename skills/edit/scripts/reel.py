@@ -155,9 +155,14 @@ def loudnorm(src, lufs=-14.0):
     m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     af = (f"loudnorm=I={lufs}:TP=-1:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    # aac_at (AudioToolbox), not ffmpeg's aac: on year-2026-v2 the built-in encoder at 256k turned a -1.8 dBTP mix into +0.5
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-c:v", "copy", "-af", af,
-                    "-c:a", "aac", "-b:a", "256k", "-ar", "48000", str(out)], check=True)
-    print(f"{out}  (was {m['input_i']} LUFS)")
+                    "-c:a", "aac_at", "-b:a", "256k", "-ar", "48000", str(out)], check=True)
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", str(out), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
+    tp = float(r.stderr.rsplit("Peak:", 1)[1].split()[0])
+    print(f"{out}  (was {m['input_i']} LUFS, true peak now {tp} dBFS)")
+    if tp > -1:
+        die(f"true peak {tp} dBFS is over -1: lower the target with --lufs")
 
 
 if __name__ == "__main__":
