@@ -28,7 +28,7 @@ A task that ships is done only when every applicable line holds:
 - [ ] The change stays inside the task, on its own branch.
 - [ ] The failure was recorded before the fix, and the pass after it.
 - [ ] The project's gate passes, and passes again after the rebase onto `origin/main`.
-- [ ] The PR follows `git-workflow`, with before/after screenshots for anything visual and a recording for anything that moves.
+- [ ] The PR follows `git-workflow`, with before/after screenshots for anything visual, a recording for anything that moves, and a code lesson at the bottom.
 - [ ] `humanizer` ran over the PR text and commit messages.
 - [ ] Lucas has the checklist, and nothing merged without his go.
 

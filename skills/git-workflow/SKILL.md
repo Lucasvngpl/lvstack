@@ -69,7 +69,7 @@ A mixed PR makes the reviewer hold unrelated context at once and blocks the safe
 
 # PR description
 
-Four sections, in this order.
+Four sections, in this order, then a code lesson at the bottom in Lucas's own repos.
 Nothing else.
 The same four work for a one-line fix and a multi-file feature.
 The lists inside them grow, but the section count never does.
@@ -110,11 +110,29 @@ Anything a command can assert stays a command.
 
 The images - before and after for a visual change - or one line saying there is no visual change.
 
+## Code lesson
+
+Only in Lucas's own repos, and only when the PR changes code he will review.
+He reads these PRs to learn, so the last section teaches him one piece of the diff.
+
+- Pick the one snippet that carries the change, 5 to 15 lines, copied from the diff as it is.
+  Skip setup, styles and imports.
+- Number the critical lines with trailing `// 1` comments, five at most.
+  Below the block, give each number one or two plain sentences: what the line does, and what would break or be lost without it.
+- Cover how the code works and the TypeScript in it (a generic, narrowing, a union, `readonly`, inference).
+  Name each term the first time and explain it in the same sentence.
+- End with one question he can answer from the snippet, with the answer inside `<details>`.
+- Keep the prose under 150 words.
+  If it runs over, pick a smaller snippet.
+- Check the project memory `learning-ledger.md` first.
+  Prefer what he has only observed, don't repeat a lesson listed under "Taught in PRs", and add a line there afterwards.
+- Leave the section out when the diff has nothing worth teaching (docs, config, copy, a version bump).
+
 ---
 
 # Hard rules
 
-- **Never add a fifth section.**
+- **Never add any other section.** The code lesson is the only extra one.
   No Notes, Caveats, Background, Alternatives, or Follow-ups.
   A bigger PR does not earn an extra section, it earns longer lists inside the four.
 - **No attribution footer.**
