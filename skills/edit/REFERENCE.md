@@ -208,6 +208,7 @@ Lucas: "we also want to be personalized and unique and our own niche and interse
   - An AVFoundation passthrough join keeps all of them, but CapCut glitched (colour-block corruption) where they switch, and QuickTime plays it sideways.
 - So the only lossless deliverable is separate pieces, cut by `resequence.py` with `avconvert -p PresetPassthrough`, which keeps Dolby Vision, rotation and the metadata tracks (ffmpeg `-c copy` drops the Dolby Vision box).
 - A single file needs a re-encode. Offer it only if he asks for one file, and say plainly that it re-encodes.
+- HLG to SDR with avconvert: the H.264 presets tone-map, but `Preset3840x2160` caps at 30fps, so slowing a 60fps clip on it repeats frames; `Preset1920x1080` keeps 60fps (the HEVC and ProRes presets keep 60 but stay HLG). Measured on year-2026, 2026-12-28.
 - iPhone landscape footage is stored as 2160x3840 plus a -90 rotation flag. `ffmpeg -vf scale=720:1280` squashes it, so always probe the displayed size.
 - What he wanted from a resequence: raw takes in script order, every pause kept, original quality. Labelled previews, silence trimming and an unasked re-encode all got rejected.
 - Long renders: say the expected time up front and give a progress line; he interrupts silent multi-minute commands.
