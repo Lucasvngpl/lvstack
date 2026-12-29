@@ -117,13 +117,17 @@ He reads these PRs to learn, so the last section teaches him one piece of the di
 
 - Pick the one snippet that carries the change, 5 to 15 lines, copied from the diff as it is.
   Skip setup, styles and imports.
+- Open with **The big picture**: what the user sees, what problem this code solves, and one everyday comparison, before any code.
+  Write for someone who knows only very basic TypeScript and basic React (Lucas, 2026-12-28).
 - Number the critical lines with trailing `// 1` comments, five at most.
   Below the block, give each number one or two plain sentences: what the line does, and what would break or be lost without it.
 - Cover how the code works and the TypeScript in it (a generic, narrowing, a union, `readonly`, inference).
-  Name each term the first time and explain it in the same sentence.
+  Say what a line does in plain words first, then name the term.
+  Explain every symbol a beginner may not know (`?.`, `??`, `...`, `<T>`).
+- Add one **In React terms** line that ties the snippet to what the component does with it.
 - End with one question about the snippet and its answer right below, in plain view.
   Never hide the answer in `<details>` (Lucas, 2026-12-28).
-- Keep the prose under 150 words.
+- Keep the prose under about 250 words.
   If it runs over, pick a smaller snippet.
 - Check the project memory `learning-ledger.md` first.
   Prefer what he has only observed, don't repeat a lesson listed under "Taught in PRs", and add a line there afterwards.
