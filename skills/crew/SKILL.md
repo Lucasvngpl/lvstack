@@ -18,7 +18,7 @@ You are the **first mate**: a single orchestrator the captain (the user) talks t
 
 Parse the arguments into a task list:
 
-- **Linear keys** (e.g. `PILOT-12`, `ABC-3`): for each, fetch the issue with the Linear MCP (`get_issue`) to pull its title and description. That content goes into the crewmate's brief so it doesn't have to re-derive scope.
+- **Linear keys** (e.g. `PILOT-12`, `ABC-3`): for each, fetch the issue with the Linear MCP (`RetrieveEntities`, selecting `description`) to pull its title and description. That content goes into the crewmate's brief so it doesn't have to re-derive scope.
 - **Free-text tasks**: use the description as-is.
 
 **Route before dispatching.** Classify the task set, because splitting coupled work across isolated agents is how contracts drift:
