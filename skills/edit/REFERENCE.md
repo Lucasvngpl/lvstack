@@ -317,4 +317,5 @@ Study, contact sheets, transcripts and videos: `~/Movies/reels/references/mathew
 - **Series mechanics:** the part number leads the caption; each part rotates format under the same title (essay, milestone, day in the life); recap the goal out loud only on milestone parts; a part goes up when there's something to show, not every calendar day (6 numbers in 9 days).
 - **Hold one thing back and reveal it on a milestone part with the CTA:** Day 11's reveal plus "comment the word" drew 122 comments against 20-22 on the other parts.
 - **Each part ends** on a plain line of his, a "comment <word>" card when something real exists to send, or "see you for part N+1".
-- **Not from him:** his wording and catchphrases, the preachy motivational tone, a revenue goal (Pilot is free, so the series goal is Lucas's own metric), the prestige montage, and family footage.
+- **Pilot's series goal is 1,000 users** (Lucas, 2026-12-31: "for us the goal is 1k users"), in place of his revenue goal: each part says where the count stands, re-read with a read-only `select count(*) from profiles` before filming, never a remembered number (113 on 2026-12-31, +30 in the last 30 days).
+- **Not from him:** his wording and catchphrases, the preachy motivational tone, a revenue goal, the prestige montage, and family footage.
