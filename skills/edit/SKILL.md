@@ -62,7 +62,7 @@ Taste rules and Edits facts: [REFERENCE.md](REFERENCE.md) - read it before step 
    To change the cut later, rebuild in a fresh project from `plan.json` (a few calls), and delete the old project only once he okays it.
 4. **Cut-timeline words.** `python3 $S words $W/plan.json $W/transcript.json` writes `$W/cut_transcript.json`. Every overlay, zoom and SFX time comes from this file.
 5. **Grill, one topic at a time** (AskUserQuestion, recommendation first, concrete timestamps + spoken words). Record each answer in `plan.json`, apply it with the calls in REFERENCE.md "Edits facts", then `captureFrame` the new moments and look before asking him to watch. Topics:
-   - **Format:** talking to camera, or voice over B-roll (ask for the B-roll folder) - see "B-roll mode".
+   - **Format:** talking to camera, or voice over B-roll (ask for the B-roll folder) - see "B-roll mode"; for a series part, follow REFERENCE.md "Series parts" (relatable first).
      For an @lvhacks talking-head reel, use the @lvhacks style by default (Lucas, 2026-12-14; REFERENCE.md): a pixel-serif + yellow script hook title, Instrument Serif section headers with a line icon, styled Edits captions under his chin, blur-in pick cards and pills, and a "Comment <word>" end card, all from `scripts/lvhacks.py`.
      If the take has headroom (head top at y 40% or lower), offer the panel behind his head (REFERENCE.md).
      Every talking reel, @lvhacks style included (Lucas, PIL-335, 2026-12-15; REFERENCE.md "Safe zones, Modern Bold captions and the CTA card"): captions in Edits' Modern Bold just under the chin, every overlay inside the safe zones, and the reel ends on a CTA card with Shutter one frame after it appears.

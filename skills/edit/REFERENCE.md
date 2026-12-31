@@ -295,3 +295,26 @@ Lucas: "we also want to be personalized and unique and our own niche and interse
   - Don't cover the opening speaker with cutaways; he wanted the presenter's whole first take uncut.
   - Where a file ends on a cut-off sound (a laugh 0.15s in), end the shot before it.
 - Clearing keyframes: `setTransform(id, scale 1, x 0.5, y 0.5, keyframes: "clear")`; `setTransformKeyframes("[]")` is rejected. Positions beyond 0-1 need `allowBeyondCanvas: true`.
+
+## Series parts (@matthew.shen.real "Day X" series, Lucas 2026-12-31)
+
+Lucas asked for his pacing, storytelling, rawness and talk/voiceover mixing, not his styling.
+Study, contact sheets, transcripts and videos: `~/Movies/reels/references/mathew-shen/` (Day 5, Day 11, Day 15 and the TikTok origin).
+
+- **Relatable first, above every rule below** (Lucas, 2026-12-31: "it must be RELATABLE. Relatable/mirror hooks go viral because people see themselves in the experience"): every part opens on a moment the viewer has lived or is living, so they think "that's me" before it's about him.
+  The hook and the first B-roll show the shared experience (the late night, the empty first sale, the doubt), and the part pays it off with his own version; the `script` skill's "Relatable first, with mirror hooks" rule writes those lines.
+- **Open on today, proof within 1 s:** the first line says what happened today and the picture proves it (a screen filmed on the phone, a time stamp, the thing itself), never a recap.
+- **Cut every pause:** no gap between words over about 0.2 s (his parts max out at 0.13-0.18 s); jump cuts land on sentence breaks.
+- **Essay parts switch face and voiceover about every 3 s:** talk blocks average 3.0 s, B-roll blocks 3.6 s, roughly half and half (Day 5: 15 switches in 52 s).
+- **Inside a B-roll block, a new shot on every noun, 1.1-1.5 s each, matching the word literally** ("science research" over a research poster).
+- **Face gets opinions, admissions and asks; B-roll gets facts, lists, backstory and proof.**
+- **B-roll comes in mid-sentence on the noun it shows** and hands back to his face on the next judgment word.
+- **Camera-roll clips count as B-roll** for a story beat, even from months earlier (Photos read-only method; people rules still apply).
+- **End on one unbroken talking shot of 5-7 s:** the montage goes up front, the close is him, uncut.
+- **When the story changes time, change how it's filmed:** today handheld, backstory seated (Day 11 switches at "Two weeks ago").
+- **Rawness lives in the footage and the admissions, not loose talk:** keep one real-time beat per part (a pause on purpose, a countdown, room sound), film screens with the phone instead of screen-recording, keep whip pans.
+  The talk stays tight, and admission lines are his own words, never written for him.
+- **Series mechanics:** the part number leads the caption; each part rotates format under the same title (essay, milestone, day in the life); recap the goal out loud only on milestone parts; a part goes up when there's something to show, not every calendar day (6 numbers in 9 days).
+- **Hold one thing back and reveal it on a milestone part with the CTA:** Day 11's reveal plus "comment the word" drew 122 comments against 20-22 on the other parts.
+- **Each part ends** on a plain line of his, a "comment <word>" card when something real exists to send, or "see you for part N+1".
+- **Not from him:** his wording and catchphrases, the preachy motivational tone, a revenue goal (Pilot is free, so the series goal is Lucas's own metric), the prestige montage, and family footage.
