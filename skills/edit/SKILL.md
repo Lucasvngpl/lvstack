@@ -9,6 +9,7 @@ Lucas films one long take (pauses, retakes) and runs `/edit <file>`.
 You build the edit in the Edits app with the `mcp__metapilot-native__*` tools; he watches it live in Edits.
 Music, captions and title text are **his** - don't add them unless he asks (on the concepts reel he asked for captions, then took them back to do himself); he adds them in Edits after your handoff.
 The exception is the @lvhacks talking-head style (REFERENCE.md), where captions and section headers are part of the look, and since PIL-335 (2026-12-15) every talking reel's Modern Bold captions and CTA card; offer them at the Format topic and drop them if he says so.
+Since 2026-12-31 the default style also gets one or two big title lines, hard cut in and out (REFERENCE.md "Default reel style"); propose the wording and let him approve it.
 
 Script: `S=~/.claude/skills/edit/scripts/reel.py` (run with `python3 $S ...`).
 Taste rules and Edits facts: [REFERENCE.md](REFERENCE.md) - read it before step 3.
@@ -62,10 +63,10 @@ Taste rules and Edits facts: [REFERENCE.md](REFERENCE.md) - read it before step 
    To change the cut later, rebuild in a fresh project from `plan.json` (a few calls), and delete the old project only once he okays it.
 4. **Cut-timeline words.** `python3 $S words $W/plan.json $W/transcript.json` writes `$W/cut_transcript.json`. Every overlay, zoom and SFX time comes from this file.
 5. **Grill, one topic at a time** (AskUserQuestion, recommendation first, concrete timestamps + spoken words). Record each answer in `plan.json`, apply it with the calls in REFERENCE.md "Edits facts", then `captureFrame` the new moments and look before asking him to watch. Topics:
-   - **Format:** talking to camera, or voice over B-roll (ask for the B-roll folder) - see "B-roll mode"; for a series part, follow REFERENCE.md "Series parts" (relatable first).
-     For an @lvhacks talking-head reel, use the @lvhacks style by default (Lucas, 2026-12-14; REFERENCE.md): a pixel-serif + yellow script hook title, Instrument Serif section headers with a line icon, styled Edits captions under his chin, blur-in pick cards and pills, and a "Comment <word>" end card, all from `scripts/lvhacks.py`.
+   - **Format:** voiceover, talking head, or a mix of both: the three modes in REFERENCE.md "Default reel style" (@swerikcodes, Lucas 2026-12-31), the default for any explainer, build or list reel. Ask for the B-roll folder and screen recordings (see "B-roll mode"); for a series part, follow REFERENCE.md "Series parts" (relatable first).
+     On @lvhacks reels, add the @allenvert layer on top (REFERENCE.md "@lvhacks talking-head style"): hook title, section headers with line icons, drawings and characters, and the "Comment <word>" end card, from `scripts/lvhacks.py`.
      If the take has headroom (head top at y 40% or lower), offer the panel behind his head (REFERENCE.md).
-     Every talking reel, @lvhacks style included (Lucas, PIL-335, 2026-12-15; REFERENCE.md "Safe zones, Modern Bold captions and the CTA card"): captions in Edits' Modern Bold just under the chin, every overlay inside the safe zones, and the reel ends on a CTA card with Shutter one frame after it appears.
+     Every talking reel, @lvhacks style included (Lucas, PIL-335, 2026-12-15; REFERENCE.md "Safe zones, Modern Bold captions and the CTA card"): captions in Edits' Modern Bold, 3-word phrases with the spoken word yellow, at the height "Default reel style" gives, every overlay inside the safe zones (wide screen cards excepted), and the reel ends on a CTA card with Shutter one frame after it appears.
    - **Images:** propose a list `time - word - image - source`. Only real, specific proof (his screenshots, real posts, logos, data rendered from real sources). Never pull posts or screenshots through his logged-in accounts (browser automation can get them banned); ask him to drop what you can't get into `$W/assets/`.
    - **Zooms:** the pattern in REFERENCE.md; confirm the emphasis moments.
    - **Sound effects:** from `~/reels/audio` (Bing, Bounce, Click, Magic Reveal, Riser, Shutter, Shutter 2, Typing, Vine Boom, Woosh), only on visual events.
@@ -78,7 +79,7 @@ Taste rules and Edits facts: [REFERENCE.md](REFERENCE.md) - read it before step 
    - beat gaps: list every stretch over ~4s with no visual change (a cut, zoom step, overlay or B-roll in/out; captions don't count) and offer a zoom step or jump cut on a pause inside it. Never fill one with an image, and leave his most personal lines alone (his call, 2026-11-30, from a creator's "change something every 2s" tip).
    - first 3 seconds: his face reads by ~3s with no text or card over it, and what's on screen illustrates the spoken hook (from Aiden Johnston's reel-studio rubric, Lucas picked it 2026-12-14).
      Build or demo reels: the finished thing, working, is on screen by 2.3s, before any how-to (@kaylanrupa, Lucas 2026-12-26).
-   - safe zones: eyes near the top-third line, captions under the chin, nothing in the outer frame or the right column below mid-height (REFERENCE.md), and the CTA card's Shutter one frame after the card.
+   - safe zones: eyes near the top-third line, captions at one height and never under a card, nothing in the outer frame or the right column below mid-height (REFERENCE.md), and the CTA card's Shutter one frame after the card.
    - visual vs word: flag any image or B-roll showing something other than what he says at that moment, and any dense card (list, chart) whose items appear before he names them.
    Report a short fix list: images off their word, captions/images overlapping, dead air, awkward first/last frames.
 7. **Loudness.** Once he's added music, captions and title, export again with the same settings and run `python3 $S loudnorm <export>`.
@@ -86,7 +87,8 @@ Taste rules and Edits facts: [REFERENCE.md](REFERENCE.md) - read it before step 
 
 ## B-roll mode (voice over footage)
 
+- Follow REFERENCE.md "Default reel style", mode 1 (voiceover) or mode 3 (mixed with talking head).
 - List and probe his B-roll, look at one frame of each clip, then pair shots with script lines (a literal match beats a pretty one).
-- Optional hook montage: the first 1.5-3s flashes 4-6 shots at 0.3-0.5s each, with Shutter or Woosh. After that, one shot per sentence or idea.
-- B-roll overlays are full frame (`scale` 1.0, `x` 0.5, `y` 0.5) and muted. His face can come back for the most personal lines.
+- Optional hook montage: the first 1.5-3s flashes 4-6 shots at 0.3-0.5s each, with Shutter or Woosh. After that, one shot per sentence or idea; under a screen card, hold the same shot.
+- B-roll overlays are full frame (`scale` 1.0, `x` 0.5, `y` 0.5) and muted. Screen cards go on a track above them, sized as in REFERENCE.md. His face can come back for the most personal lines.
 - In `plan.json`, a `.mov`/`.mp4` overlay is B-roll. Use `src_start` to choose which moment of the clip plays.

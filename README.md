@@ -39,7 +39,7 @@ His own:
 |---|---|
 | `action` | Only the steps that are Lucas's to take right now. |
 | `crew` | Runs several tasks in parallel, one crewmate per task in its own worktree (adapted from the firstmate model). |
-| `edit` | Edits his talking-head reels in the Edits app; its reference also holds the @lvhacks carousel look and the rules for series parts (relatable first). |
+| `edit` | Edits his talking-head, voiceover and mixed reels in the Edits app, in one default style (screen cards over his face or B-roll); its reference also holds the @lvhacks carousel look and the rules for series parts (relatable first). |
 | `git-workflow` | Commit message, PR title, PR scope, and PR description rules, with a short code lesson at the bottom of each PR. |
 | `lesson` | A hands-on lesson where Lucas writes all the code. |
 | `pitch` | Drafts and coaches spoken pitches in his delivery style. |

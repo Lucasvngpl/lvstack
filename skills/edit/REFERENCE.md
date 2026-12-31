@@ -81,6 +81,8 @@ Rendered images, not an Edits project; start from `~/Movies/reels/lvhacks-do-bot
 
 ## @lvhacks talking-head style (@allenvert reference, 2026-12-14)
 
+Since 2026-12-31 this supplies the title, section headers, end card, drawings, animations and characters on @lvhacks reels; cuts, pacing, screen cards and captions come from "Default reel style" (@swerikcodes) below.
+
 Lucas loves this look for his @lvhacks talking-head reels only (Pilot and client content keep their own rules): "very simple but with fun little splashes of personality".
 Reference: @allenvert's holiday tech gift guide (110s, 47 cuts) in `~/Movies/reels/lvhacks-style/ref/` (`ref.mp4`, full frames, crops, `watch/` sheets and transcript).
 Proof clip he was shown: `~/Movies/reels/lvhacks-style/lvhacks-style-demo-v3.mp4` (Edits project "lvhacks-style-demo").
@@ -137,14 +139,15 @@ Source: instagram.com/reel/Dg6x99WzwX5 (4.1M views); the frame-by-frame study is
 - Eyes on the top-third line, y about 34%; a 1.2x crop that drops them to ~21% is his "don't".
 - Captions centred at y 54.6% (band 51% to 58%), just under the chin; captions low at ~79% are his "don't".
 - Images go in one of two boxes: above the head (y 12% to 22%, x 27% to 73%) or on the chest (y 60% to 77%, same x).
+- Exception: "Default reel style" screen cards may run x 5% to 95%; keep the text he needs to read inside the margins.
 - Nothing in the outer frame: top 11%, bottom 17%, left 14%, right 14%, and never anything in the right column from y 47% down (Instagram's buttons).
 - Place by his face first, as with every style here: these numbers assume a framing like the reference.
 
 **Modern Bold captions** (Lucas's name; in Edits the font is `InstagramSansCondensed-Bold`, display name "Modern Bold")
-- `generateCaptions`, preset `Simple`, then `splitCaption` into single words, each a hard cut, no animation (one word at a time, Lucas 2026-12-16, from @mirkovicdev; it was 1-3 word phrases).
+- `generateCaptions`, preset `Word Highlight`, then `splitCaption` into 3-word phrases with the spoken word in yellow (Lucas, 2026-12-31; it was one word at a time). Setup in "Default reel style".
 - Per caption: `setTextFont("InstagramSansCondensed-Bold")`, size about 65 (his glyphs are ~3.4% of frame height; confirm with `captureFrame` on the first reel and record the real number here), `setTextPosition(0.5, 0.546)` adjusted to sit just under the chin.
 - White with a thin black outline standing in for his soft shadow; all lowercase, no punctuation.
-- Red (255, 0, 6) only to mark a "wrong" example in a never/instead reel; no keyword highlight colour.
+- Red (255, 0, 6) only to mark a "wrong" example in a never/instead reel; yellow only on the word being spoken.
 - `editCaption` resets font and size, so re-apply after every text edit.
 
 **CTA card + shutter** (the ending of every talking reel)
@@ -267,6 +270,93 @@ Lucas: "we also want to be personalized and unique and our own niche and interse
 - `splitCaption(id, t)` only succeeds when `t` falls between the start of the last word kept left and the start of the first word moved right (else "no tokens on one side"); both halves get NEW ids. `mergeCaptions(id, "right")` joins with the next. `editCaption` to lowercase keeps word counts.
 - Romeo's caption look in Edits: `setCaptionStyle("Simple")`, then per caption `setTextFont("DMSans18pt-SemiBold")`, `setTextStyle(size: 60)`, `setTextPosition(0.5, 0.70)`. Lowercase, 1-4 word phrases; Simple pages a long closing line into two.
 - `SendUserFile` caps at 30 MiB: send a 6 Mb/s h264 preview, keep the loudnormed `-final.mp4` for posting.
+
+## Default reel style: screen cards over face or B-roll (@swerikcodes, Lucas 2026-12-31)
+
+The default for every reel that explains an app, a tool, a build or a list.
+One creator, one system, three modes; pick the mode at the Format topic.
+
+| Mode | Use it when | Reference (instagram.com/reel/...) | Face on camera |
+|---|---|---|---|
+| Voiceover | the footage is him working, no talking take | DPHjpRMEdcI (35.5 s, app story), DQNam4xEWSI (24.7 s, "3 YouTubers", 12.5k likes) | one 2.8 s selfie beat, or none |
+| Talking head | he filmed a take; this is THE talking-head reference | DQ4he8kkRMe (81 s, job-application agent) | about 70% |
+| Mix | his own story plus an opinion | DQuDWb3EXoA (69.6 s, "am I using AI too much?") | about 78%, with B-roll bursts |
+
+Videos, transcripts and contact sheets: `~/Movies/reels/references/swerikcodes/`.
+
+**What Lucas chose for his version** (2026-12-31)
+- Structure, cuts, pacing and screen cards: @swerikcodes.
+- Captions: Lucas's Modern Bold, in 3-word phrases, with the spoken word in yellow.
+- On @lvhacks reels, the title, section headers, end card and the drawings, animations and characters come from the @allenvert section above. Screen cards stay plain.
+- Big title lines: yes, one or two per reel, hard cut in and out, never typed on.
+- Built in Edits. Only the @allenvert drawings are rendered outside (`scripts/lvhacks.py`), then added as overlays.
+
+### Rules all three modes share
+
+- **Two layers.** The bottom layer is him (talking, or doing the work). The top layer is a screen card that proves the word being said. The voice never breaks.
+- **Real screens only:** the App Store page, its reviews, texts from users, the alert email, the code, the chart. Prefer recordings that scroll or move the cursor, so a held card still moves.
+- **Plain cards:** square corners, upright, hard cut in and out, no border, no animation.
+- **Timing:** a card lands on its noun or up to 0.2 s before it. A still holds 0.8-2.7 s; a scrolling recording can hold up to about 5 s, or swap to the next recording in the same spot.
+- **Let a card run across a cut underneath.** The base shot changes while the card stays put, so the cut feels smooth without a transition.
+- **Go bare for opinions.** Cards show facts and steps. Admissions, warnings and the takeaway are his face with nothing on it.
+- **Pace:** 210-275 words a minute, no gap over about 0.2 s, except one 0.5 s pause before the surprising line in the mix reel ("this is what really surprised me").
+- **Sound:** about -14 LUFS. No clear music bed or card clicks showed in the audio analysis (waveform and spectrum, not a listen). The one obvious effect is a bleep on a swear.
+- **Big title line:** only on the reel's key sentence, about 1.5 s, captions off while it shows.
+
+### Mode 1: voiceover
+
+- Story lines get a new shot every 1.1-2.3 s, and the shot acts out the line: head in hands on "humbling", looking up at towers on "took months", shutting the laptop on "crashes every single day".
+- Once cards carry the picture, hold the same base shot (11 s and 5.6 s in the app reel). Don't burn B-roll under a card.
+- Shots are a phone propped on the desk: wide, face in the upper middle, empty table in the lower third. Leave in his hand setting the phone down, or a whip pan: it covers a cut and stays raw.
+- One live-sound beat early: a selfie line ("are the servers down again?") that whips to the laptop with the real alert, in one take. Offer it when the footage exists; never script the reaction for him.
+- "It keeps happening" pile-up: small cards stack about 0.4 s apart ("the app is down again" texts), then one big card replaces them.
+- List reels repeat one pattern per item: B-roll alone for 0.2-1.1 s on "first / now / finally", the profile card on the name, then one or two cards on the exact thing he recommends. Name one specific use per item, never only praise.
+- One hard punch-in on the hook's key word (about 1.25x for 0.5 s, straight back). Once per reel, 4K footage only.
+- The last second or so drops the card and returns to him working, on the CTA.
+
+### Mode 2: talking head
+
+- **Order:** the viewer's problem (0-3.8 s), the promise with the big title (5-7.8 s), then the whole result in 8.5 s as fast cards (code, job list, filter, the email it sends), and only then how it was built. The finished thing comes before the how-to.
+- **Change the setup, not the zoom.** Three talking setups in the same room, swapped at topic changes (7.8, 19.1, 31.1, 42.9 s). Ask Lucas to film the script from 2-3 angles; with one angle, fall back to "Zooms" above.
+- **How-it-works steps go to voiceover:** four desk B-roll blocks of 4.2-9.3 s, two with cards on top, each starting on a sentence break. About 30% of the reel.
+- Over his face, a card starts just under the eyes, so he is still looking at the viewer while the screen shows.
+- The last 12 s (the opinion and the CTA) is his face with no cards.
+
+### Mode 3: voiceover and talking head mixed
+
+- **Open on face for 1.6 s, then burst:** three proof shots in 6.5 s, one per credential (the badge and coffee on "software engineer", the booth on "startup", the revenue chart on "$1,000"). Then back to his face for the real question.
+- After the burst, B-roll is a short 2-3.6 s breath every 6-15 s, never a long block. That is the difference from mode 2.
+- **Cut mid-sentence both ways:** out to B-roll on the noun or verb it shows ("plan, code, debug"), back to his face on the last word of the phrase ("ship", "scratch").
+- Numbers get the real chart on the number. A wide chart fills the width and pans sideways.
+- He counts points on his fingers instead of using on-screen numbers. Keep takes where Lucas does that.
+- The end card is the thing the CTA names, over his face.
+- Matthew Shen's series parts (below) go half and half; use those numbers for "Day X" parts, these for everything else.
+
+### Doing it in Edits
+
+Not yet built end to end in Edits: check each new move with `captureFrame` on the first reel and correct the numbers here.
+
+- **Base track:** voiceover wraps its audio as in "Voiceover over B-roll from audio-only takes"; talking head and mix use the take itself. B-roll goes on as a muted full-frame overlay, so the voice stays on the main track and never needs re-syncing.
+- **Cards:** crop the screen recording to shape before import (`ffmpeg -vf crop=...`), then `addOverlay`, `trim` right, `slipClip`, `setVolume 0`. Add cards after the B-roll and check they sit above it.
+
+| Card | Crop | `scale` | `x`, `y` |
+|---|---|---|---|
+| Desktop, voiceover | about 1:1 | 0.90 | 0.5, 0.40 |
+| Desktop, over his face | about 4:3 | 0.90 | 0.5, 0.50 |
+| Phone, voiceover | about 2:3 | 0.60 | 0.5, 0.37 |
+
+- **Pan a wide chart:** `setTransformKeyframes` moving only `x`.
+- **Captions:** `generateCaptions`, `setCaptionStyle("Word Highlight")`, `splitCaption` into 3-word phrases, then `setTextFont("InstagramSansCondensed-Bold")`, lowercase, white, spoken word yellow (#F8FF00). Setting that highlight colour is untested. If the style won't take the font or colour, tell Lucas; don't swap in another look quietly.
+- **Caption height:** one height for the whole reel. Under the cards at `y` 0.70 by default; above his head at `y` 0.22 when the take has headroom. Never let a card cover them.
+- **Big title:** `addText` with no animation, and delete the captions it replaces.
+
+### Not from him
+
+Tilted or blurred teaser cards, cards that swing or scale in, typed-on titles, all-caps captions.
+
+### Ask for before cutting
+
+The take or voice track, 5-8 desk clips from 2 places (typing, thinking, frustrated, closing the laptop, outside), and one screen recording per noun in the script. List what's missing by script line.
 
 ## Cluely-style skits (IMG_3815-3840 meeting skit, Dec 2026)
 
